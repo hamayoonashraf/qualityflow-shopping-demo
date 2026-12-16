@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "dist",
+    "target": "ES2022",
+    "module": "commonjs",
+    "types": ["node"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*.ts", "pages/**/*.ts", "tests/**/*.ts", "server.ts", "playwright.config.ts"],
+  "exclude": ["dist", "node_modules"]
+}

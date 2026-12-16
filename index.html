@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shopping Demo</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>Mini Online Store</h1>
+
+      <section id="login-section" aria-labelledby="login-heading">
+        <h2 id="login-heading">Sign in</h2>
+        <p>Synthetic demo account: <strong>demo@qualityflow.test</strong> / <strong>DemoOnly123!</strong></p>
+        <form id="login-form">
+          <label>Email <input id="login-email" name="email" type="email" autocomplete="off"></label>
+          <label>Password <input id="login-password" name="password" type="password" autocomplete="off"></label>
+          <button type="submit">Sign in</button>
+        </form>
+        <p id="login-error" role="alert" aria-live="polite"></p>
+      </section>
+
+      <section id="shop-section" hidden aria-labelledby="product-heading">
+        <h2 id="product-heading">Seeded product</h2>
+        <article>
+          <h3>QualityFlow Demo Mug</h3>
+          <p>$19.99 USD</p>
+          <p id="stock">Stock: 5</p>
+          <label>Quantity <input id="cart-quantity" type="number" min="1" max="5" value="1"></label>
+          <button id="add-to-cart" type="button">Add to cart</button>
+          <p id="cart-error" role="alert"></p>
+        </article>
+
+        <section aria-labelledby="cart-heading">
+          <h3 id="cart-heading">Cart</h3>
+          <p id="cart-summary">Cart is empty</p>
+          <button id="open-checkout" type="button" disabled>Checkout</button>
+        </section>
+      </section>
+
+      <section id="checkout-section" hidden aria-labelledby="checkout-heading">
+        <h2 id="checkout-heading">Checkout</h2>
+        <form id="checkout-form">
+          <label>Name <input id="checkout-name" name="name" autocomplete="off"></label>
+          <label>Address <input id="checkout-address" name="address" autocomplete="off"></label>
+          <label>Synthetic card <input id="checkout-card" name="card" autocomplete="off" value="4242 4242 4242 4242"></label>
+          <label><input id="mock-payment-failure" type="checkbox"> Simulate payment failure</label>
+          <p id="checkout-total">Total: $19.99 USD</p>
+          <button id="place-order" type="submit">Place mock order</button>
+        </form>
+        <p id="checkout-error" role="alert"></p>
+      </section>
+
+      <section id="confirmation-section" hidden aria-labelledby="confirmation-heading">
+        <h2 id="confirmation-heading">Order confirmed</h2>
+        <p id="order-id"></p>
+        <p id="confirmation-total"></p>
+      </section>
+    </main>
+    <script src="/dist/src/app.js"></script>
+  </body>
+</html>
