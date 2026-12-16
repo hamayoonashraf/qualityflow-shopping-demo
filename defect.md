@@ -22,8 +22,20 @@
 
 - **Target:** `C:\Users\Hamayoon\OneDrive\Documents\workspace\demo-eshop`
 - **Command:** `npx playwright test --headed`
-- **Result:** 8 passed, 0 failed, 0 skipped in 55.8 seconds; actual headed Chromium browser pages were exercised.
+- **Result:** 10 passed, 0 failed, 0 skipped in 1.2 minutes; actual headed Chromium browser pages were exercised.
+- **Suite change:** TC-009 and TC-010 were added and approved before this run. TC-009 covers unknown valid-format synthetic credentials; TC-010 covers special characters and invalid email format under native browser validation.
 - **Verified defects:** No new defects were verified in this run.
 - **Failure evidence:** None generated because all tests passed.
 - **HTML report:** [playwright-report/index.html](playwright-report/index.html)
 - This run does not repeat or replace the historical source-project runs above. DEF-001 remains the historical, resolved test-automation issue; it is not a defect observed in this copied-project run.
+
+## DEMO-001: Intentional incorrect cart expectation
+
+- **Status:** Intentional demonstration; not an application defect.
+- **Purpose:** Practice reviewing and reporting a failing browser test.
+- **Reproduction:** Set `QUALITYFLOW_FAILURE_DEMO=1`, then run `npx playwright test --grep @failure-demo`. This intentionally exits with failure.
+- **Test expectation:** `INTENTIONAL FAILURE: incorrect cart summary` (deliberately wrong).
+- **Actual cart:** `QualityFlow Demo Mug × 1 — $19.99 USD` in the local demonstration run.
+- **Root cause:** The test deliberately asserts incorrect text. The actual cart behavior is consistent with the demo rules; do not report this as a product defect.
+- **Local verification:** One intentionally failing test on 2026-12-16; [screenshot](failure-evidence/intentional-demo-2026-12-16/failure-demo--failure-demo-93f23-tion-for-reporting-practice/test-failed-1.png), [trace](failure-evidence/intentional-demo-2026-12-16/failure-demo--failure-demo-93f23-tion-for-reporting-practice/trace.zip), and [error context](failure-evidence/intentional-demo-2026-12-16/failure-demo--failure-demo-93f23-tion-for-reporting-practice/error-context.md).
+- The demonstration is excluded from normal test runs; it is not a verified failure of the normal regression suite.

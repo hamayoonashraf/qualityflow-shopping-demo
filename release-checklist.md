@@ -4,7 +4,7 @@
 
 - **Date:** 2026-12-16
 - **Command:** `npx playwright test --headed`
-- **Result:** 8 passed, 0 failed, 0 skipped in 55.8 seconds; one worker.
+- **Result:** 10 passed, 0 failed, 0 skipped in 1.2 minutes; one worker.
 - **Mode:** Direct headed Chromium run.
 - **Run metadata:** [test-results/.last-run.json](test-results/.last-run.json) reports `passed` and no failed tests.
 
@@ -14,6 +14,8 @@
 - [x] The configured HTML report was generated: [playwright-report/index.html](playwright-report/index.html).
 - [x] Run metadata was generated: [test-results/.last-run.json](test-results/.last-run.json).
 - [x] No test failures or new defects were observed in this copied-project run.
+- [x] TC-009 rejected unknown synthetic user details with the existing application error.
+- [x] TC-010 verified native browser rejection of an invalid email containing special characters.
 - [x] The historical source-project locator issue remains separately documented in [defect.md](defect.md).
 
 ## Coverage gaps and limitations

@@ -42,6 +42,34 @@ test('2. Invalid synthetic login is rejected', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Seeded product' })).not.toBeVisible();
 });
 
+test('9. Unknown synthetic user details are rejected', async ({ page }) => {
+  // What: Attempt login with an unknown synthetic email and wrong password.
+  // Why: User details that do not match the seeded account must not open the store.
+  // Expected: The application reports invalid credentials and keeps the shop hidden.
+  const login = new LoginPage(page);
+  await login.goto();
+  await login.login('unknown@qualityflow.test', 'WrongPassword!');
+
+  await expect(login.error).toHaveText('Invalid synthetic credentials');
+  await expect(page.getByRole('heading', { name: 'Seeded product' })).not.toBeVisible();
+});
+
+test('10. Special characters and invalid email format are rejected', async ({ page }) => {
+  // What: Submit special-character credentials with an invalid email format.
+  // Why: Native email validation must prevent malformed login details from reaching the application.
+  // Expected: The email field is invalid, the login error remains empty, and the shop stays hidden.
+  const login = new LoginPage(page);
+  await login.goto();
+  await login.email.fill('invalid!email');
+  await login.password.fill('Wrong!@#$');
+  await login.signIn.click();
+
+  const emailIsValid = await login.email.evaluate((input: HTMLInputElement) => input.validity.valid);
+  expect(emailIsValid).toBe(false);
+  await expect(login.error).toBeEmpty();
+  await expect(page.getByRole('heading', { name: 'Seeded product' })).not.toBeVisible();
+});
+
 test('3. Zero cart quantity is rejected', async ({ page }) => {
   // What: Add zero units in the cart.
   // Why: Cart quantity must be at least 1.
