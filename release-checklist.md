@@ -2,11 +2,11 @@
 
 ## Current run
 
-- **Date:** 2026-12-15
+- **Date:** 2026-12-16
 - **Command:** `npx playwright test --headed`
-- **Result:** 8 passed, 0 failed, 0 skipped; one worker.
-- **Runtime:** Node.js 22.17.0, local Playwright 1.66.0, cached Chromium.
-- **Dependency setup:** Approved `npm ci` succeeded; npm reported 0 vulnerabilities and a non-fatal warning about an unparseable `.npmrc` `allow-scripts` entry (`appium sharp`).
+- **Result:** 8 passed, 0 failed, 0 skipped in 55.8 seconds; one worker.
+- **Mode:** Direct headed Chromium run.
+- **Run metadata:** [test-results/.last-run.json](test-results/.last-run.json) reports `passed` and no failed tests.
 
 ## Verified
 

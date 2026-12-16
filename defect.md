@@ -18,11 +18,11 @@
 - **Original evidence:** [Failure snapshot](failure-evidence/2026-12-13T2219-01/store-1-Synthetic-login-an-d4b22-checkout-shows-confirmation/test-failed-1.png), [trace](failure-evidence/2026-12-13T2219-01/store-1-Synthetic-login-an-d4b22-checkout-shows-confirmation/trace.zip), [run snapshot](failure-evidence/2026-12-13T2219-01/run.txt)
 - The original focused and full rerun results are historical source-project results, not validation of a newly copied project. The copied project's separate run is recorded below.
 
-## Copied-project test run — 2026-12-15
+## Copied-project test run — 2026-12-16
 
 - **Target:** `C:\Users\Hamayoon\OneDrive\Documents\workspace\demo-eshop`
 - **Command:** `npx playwright test --headed`
-- **Result:** 8 passed, 0 failed, 0 skipped; actual headed Chromium browser pages were exercised.
+- **Result:** 8 passed, 0 failed, 0 skipped in 55.8 seconds; actual headed Chromium browser pages were exercised.
 - **Verified defects:** No new defects were verified in this run.
 - **Failure evidence:** None generated because all tests passed.
 - **HTML report:** [playwright-report/index.html](playwright-report/index.html)

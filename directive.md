@@ -36,14 +36,14 @@ Review and validate the local synthetic shopping UI using actual Playwright brow
 - Report only results from the current copied project run. Keep failure evidence and defect records accurate; do not claim the historical source-project run was repeated.
 - Do not publish, push, or deploy the project.
 
-## Current validation — 2026-12-15
+## Current validation — 2026-12-16
 
 - **Command:** `npx playwright test --headed`
-- **Result:** 8 passed, 0 failed, 0 skipped; one worker; approximately one minute.
-- **Runtime:** Node.js 22.17.0, local Playwright 1.66.0, cached Chromium.
-- **Dependency setup:** Approved `npm ci` completed successfully; npm reported 0 vulnerabilities and a non-fatal warning about an unparseable `.npmrc` `allow-scripts` entry (`appium sharp`).
+- **Result:** 8 passed, 0 failed, 0 skipped; one worker; 55.8 seconds.
+- **Mode:** Headed Chromium; Playwright launched the configured local Chromium browser pages.
 - **Evidence:** [playwright-report/index.html](playwright-report/index.html) and [test-results/.last-run.json](test-results/.last-run.json). No failure screenshots or traces were created because all tests passed.
 - **Build output:** `npm start` generated `dist/` while Playwright ran the local application.
 - **Defects:** No new defects were verified in this copied-project run. The historical source-project locator issue remains documented in [defect.md](defect.md) and was not re-tested as part of this run.
 - **Coverage limitations:** The suite does not verify the valid maximum quantity and resulting stock change, required checkout-field validation, or explicit stock/order-count outcomes after payment failure and duplicate submission. These gaps remain untested.
+- **Local repository state:** `.github/workflows/ci.yml` has an existing local modification that was not made by the Execute or Report stages. It was not included in the reported test changes.
 - No application or test files were changed during this run. Passing local tests do not establish production readiness.
