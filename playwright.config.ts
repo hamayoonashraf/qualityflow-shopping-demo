@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
+  grepInvert: process.env.QUALITYFLOW_FAILURE_DEMO === '1' ? undefined : /@failure-demo/,
   reporter: [
     ['list'],
     ['html', { outputFolder: 'playwright-report', open: 'never' }],

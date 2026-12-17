@@ -2,6 +2,12 @@ name: Shopping demo CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      failure_demo:
+        description: Run the intentionally failing reporting demonstration
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -27,7 +33,14 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run build
-      - run: npx playwright test
+      - name: Run normal tests
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.failure_demo != true }}
+        run: npx playwright test
+      - name: Run intentional failure demonstration
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.failure_demo == true }}
+        env:
+          QUALITYFLOW_FAILURE_DEMO: '1'
+        run: npx playwright test --grep @failure-demo
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4

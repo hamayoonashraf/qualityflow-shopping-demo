@@ -67,8 +67,9 @@ element('#checkout-form', HTMLFormElement).addEventListener('submit', (event) =>
   const name = element('#checkout-name', HTMLInputElement).value.trim();
   const address = element('#checkout-address', HTMLInputElement).value.trim();
   const card = element('#checkout-card', HTMLInputElement).value.trim();
+  const containsMarkup = /[<>{}]/.test(name);
 
-  if (!name || !address || card !== '4242 4242 4242 4242') {
+  if (!name || !address || card !== '4242 4242 4242 4242' || containsMarkup) {
     element('#checkout-error', HTMLElement).textContent =
       'Enter the fabricated name, address, and synthetic card';
     return;

@@ -1,0 +1,3 @@
+case_id,field,value,expected
+TC-011-LOGIN,login_email,"<script>window.__qualityflowInjected=true</script>",reject
+TC-011-CHECKOUT,checkout_name,"<img src=x onerror=window.__qualityflowInjected=true>",reject

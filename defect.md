@@ -29,6 +29,33 @@
 - **HTML report:** [playwright-report/index.html](playwright-report/index.html)
 - This run does not repeat or replace the historical source-project runs above. DEF-001 remains the historical, resolved test-automation issue; it is not a defect observed in this copied-project run.
 
+## DEF-002: Script-like checkout name is accepted
+
+- **Status:** Resolved
+- **Classification:** Application validation defect
+- **Evidence-based impact:** Checkout can accept a script-like name when the address and synthetic card are otherwise valid, so the name field does not enforce the requested synthetic-input rejection behavior.
+- **Reproduction:**
+  1. Run `npx playwright test --headed`.
+  2. Execute TC-011.
+  3. Submit the script-like `<img src=x onerror=window.__qualityflowInjected=true>` checkout name with a valid address and synthetic card.
+- **Expected:** Checkout should reject script-like name text and show the existing fabricated-details validation alert.
+- **Actual:** No checkout validation alert appeared; the test timed out waiting for `getByRole('alert')`.
+- **Root cause:** Not established yet. Reproduction shows the checkout name field is not rejected by the current validation logic.
+- **Approved fix:** Updated `src/app.ts` to reject checkout names containing markup characters. The existing fabricated-details validation alert is shown.
+- **Verification:** TC-011 passed in a focused headed rerun. The full headed suite then passed 11 tests with 0 failures.
+- **Original failure:** [Text snapshot](failure-evidence/2026-12-17T1441-07/failure.txt), [screenshot](failure-evidence/2026-12-17T1441-07/test-failed-1.png), [trace](failure-evidence/2026-12-17T1441-07/trace.zip), [error context](failure-evidence/2026-12-17T1441-07/error-context.md).
+- **Retest evidence:** [Text snapshot](failure-evidence/2026-12-17T1451-29/retest.txt).
+
+## Copied-project test run — 2026-12-17
+
+- **Target:** `C:\Users\Hamayoon\OneDrive\Documents\workspace\demo-eshop`
+- **Command:** `npx playwright test --headed`
+- **Result:** 10 passed, 1 failed, 0 skipped in 1.7 minutes; actual headed Chromium browser pages were exercised.
+- **Suite change:** TC-011 was added and approved. It verifies script-like login email and checkout name handling.
+- **Verified defects:** DEF-002 was resolved by the approved `src/app.ts` fix and passed focused plus full-suite verification.
+- **Failure evidence:** [failure-evidence/2026-12-17T1441-07/](failure-evidence/2026-12-17T1441-07/)
+- **HTML report:** [playwright-report/index.html](playwright-report/index.html)
+
 ## DEMO-001: Intentional incorrect cart expectation
 
 - **Status:** Intentional demonstration; not an application defect.

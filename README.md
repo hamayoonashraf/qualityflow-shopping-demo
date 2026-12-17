@@ -8,6 +8,7 @@ This fictional local-only TypeScript store is a browser-based practice project. 
 - `intent.md` and `directive.md`: practice objective and stage expectations.
 - `index.html`, `styles.css`, `src/app.ts`, and `server.ts`: local browser application.
 - `pages/` and `tests/store.spec.ts`: TypeScript Page Objects and eight preconfigured browser UI cases.
+- `tests/testcases.md`: step-by-step descriptions of the existing cases, including the optional intentional failure.
 - `tsconfig.json`: TypeScript build configuration; generated JavaScript is written to `dist/`.
 - `defect.md` and `failure-evidence/`: historical evidence of a resolved test-locator issue from the source project; not a seeded app defect or a fresh run result.
 - [demo-shopping-website Workflow.md](<demo-shopping-website Workflow.md>): app flow, project components, and QA stages.
@@ -40,3 +41,16 @@ npx playwright test --headed
 ```
 
 `npm start` builds the TypeScript and serves the app at `http://127.0.0.1:4173`; the Playwright configuration starts it automatically for tests. The direct Playwright command runs Chromium tests in headed mode; `npm test` runs them headlessly by default. The HTML report is written under `playwright-report/`. The `dist/` directory is generated and need not be copied with the template.
+
+## Optional intentional failure demonstration
+
+The normal suite excludes `tests/failure-demo.spec.ts`. This separate browser test deliberately asserts incorrect cart text to demonstrate a failure report. It is not an application defect; see `DEMO-001` in `defect.md`.
+
+To run it locally in PowerShell, use:
+
+```powershell
+$env:QUALITYFLOW_FAILURE_DEMO = '1'
+try { npx playwright test --grep '@failure-demo' } finally { Remove-Item Env:\QUALITYFLOW_FAILURE_DEMO }
+```
+
+The command is expected to fail. For CI, after the workflow is pushed to the default branch, open **Actions > Shopping demo CI > Run workflow**, select `failure_demo`, and run it. That manual run intentionally fails and uploads available results; normal pushes and pull requests continue to run only the eight normal tests. GitHub Actions access and artifact settings apply.

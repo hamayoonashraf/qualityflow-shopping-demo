@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { ShopPage } from '../pages/ShopPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
+import { loadSecurityScenarios } from './security-data';
 
 async function loginAndAddOne(page: Page) {
   const login = new LoginPage(page);
@@ -161,4 +162,42 @@ test('8. Duplicate checkout submission creates no second order', async ({ page }
   await expect(orderId).toMatch(/^Synthetic order ID: SYN-ORDER-\d{6}$/);
   if (orderId === null) throw new Error('Order ID was not present');
   await expect(page.locator('#order-id')).toHaveText(orderId);
+});
+
+test('11. Script-like login and checkout input is rejected', async ({ page }) => {
+  // What: Submit script-like text through login and checkout fields.
+  // Why: Synthetic security coverage should verify fields reject non-input text instead of executing or exposing it.
+  // Expected: Login native validation rejects the email and checkout rejects script-like name text.
+  const scenarios = loadSecurityScenarios();
+  const loginScenario = scenarios.find((row) => row.case_id === 'TC-011-LOGIN');
+  const checkoutScenario = scenarios.find((row) => row.case_id === 'TC-011-CHECKOUT');
+
+  if (!loginScenario) throw new Error('Missing TC-011-LOGIN row');
+  if (!checkoutScenario) throw new Error('Missing TC-011-CHECKOUT row');
+
+  const login = new LoginPage(page);
+  await login.goto();
+  await login.email.fill(loginScenario.value);
+  await login.password.fill('Wrong!@#$');
+  await login.signIn.click();
+
+  const emailIsValid = await login.email.evaluate((input: HTMLInputElement) => input.validity.valid);
+  expect(emailIsValid).toBe(false);
+  await expect(page.getByRole('heading', { name: 'Seeded product' })).not.toBeVisible();
+
+  await login.login('demo@qualityflow.test', 'DemoOnly123!');
+  const shop = new ShopPage(page);
+  await shop.addToCartWithQuantity(1);
+  await shop.openCheckout();
+
+  const checkout = new CheckoutPage(page);
+  await checkout.name.fill(checkoutScenario.value);
+  await checkout.address.fill('123 Synthetic Test Lane');
+  await checkout.card.fill('4242 4242 4242 4242');
+  await checkout.submit();
+
+  await expect(checkout.error).toHaveText(
+    'Enter the fabricated name, address, and synthetic card',
+  );
+  await expect(page.locator('script')).not.toContainText(checkoutScenario.value);
 });

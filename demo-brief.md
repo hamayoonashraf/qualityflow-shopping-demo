@@ -24,6 +24,8 @@ The template includes eight TypeScript browser UI cases in `tests/store.spec.ts`
 
 These are real browser tests that interact with the local page. Selecting headed mode during Execute should open a visible Chromium browser. A passed service-only test would not demonstrate this GUI flow.
 
+`tests/failure-demo.spec.ts` is an additional opt-in reporting exercise with a deliberately incorrect expectation. It fails intentionally and is not an application defect; normal runs exclude it. See `DEMO-001` in `defect.md`.
+
 ## Limitations
 
 - Local static app only; state is in memory and resets when the app is reloaded.

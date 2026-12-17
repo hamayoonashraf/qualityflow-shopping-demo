@@ -28,3 +28,5 @@ This project is a local-only synthetic store with a real browser UI. A signed-in
 ## Validation
 
 The eight preconfigured Playwright browser UI cases cover synthetic login, quantity validation, checkout success, mock payment failure, and duplicate submission. After `npm ci`, install Chromium with `npx playwright install chromium` if needed. Use the `Execute` stage to select headed or headless mode; tests should be run only after approval. For a visible browser, run `npx playwright test --headed` directly from the project directory; Playwright starts and builds the app automatically.
+
+An additional opt-in `@failure-demo` case deliberately fails for reporting practice. It is excluded from normal runs and is not an application defect. See the README for local and manual CI instructions.

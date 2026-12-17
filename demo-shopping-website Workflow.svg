@@ -39,5 +39,6 @@
     <text x="325" y="380" text-anchor="middle" font-weight="bold">Failure</text>
     <text x="325" y="403" text-anchor="middle">No order or stock change</text>
     <line x1="670" y1="265" x2="400" y2="385" stroke="#a40000" stroke-width="2" stroke-dasharray="6,4"/>
+    <text x="450" y="465" text-anchor="middle" font-size="15">QA: normal UI tests; optional intentional test failure for reporting practice</text>
   </g>
 </svg>

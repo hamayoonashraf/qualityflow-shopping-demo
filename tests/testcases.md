@@ -6,6 +6,20 @@ These are descriptions of the automated tests, not execution results. TC-001 thr
 
 **Common synthetic data:** Valid login `demo@qualityflow.test` / `DemoOnly123!`; checkout name `Synthetic Shopper` and address `123 Synthetic Test Lane`. No real customer or payment data is used.
 
+## TC-011: Script-like login and checkout input is rejected
+
+- **Purpose/category:** Verify script-like text cannot be accepted by login or checkout text fields.
+- **Test data:** Synthetic script strings in `data/security-scenarios.csv`, linked to TC-011.
+- **Automated test:** [store.spec.ts](store.spec.ts), case 11.
+
+**Steps**
+1. Load the script-like login row and submit the login form.
+2. Verify native email validation rejects the value and the store remains hidden.
+3. Load the script-like checkout-name row after a valid synthetic login.
+4. Fill the checkout with valid synthetic details but the script-like name, then submit.
+
+**Expected result:** The login and checkout flows reject script-like input without executing script or exposing injected content.
+
 ## TC-001: Synthetic login and quantity 1 checkout shows confirmation
 
 - **Purpose/category:** Verify the happy-path mock checkout.
