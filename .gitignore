@@ -2,6 +2,7 @@ node_modules/
 dist/
 playwright-report/
 test-results/
+qualityflowAgent-log/
 .env
 .env.*
 !.env.example
