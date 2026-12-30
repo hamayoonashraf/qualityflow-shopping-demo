@@ -1,56 +1,84 @@
-# QualityFlow Mini Online Store GUI Practice Demo
+# demo-eshop
 
-This fictional local-only TypeScript store is a browser-based practice project. It has a synthetic demo login, one seeded product, a cart, mock checkout, and eight Playwright UI tests. It does not process real payments or connect to external services.
+A QA demo project: a small synthetic online store and an automated browser test suite (Playwright with TypeScript) built with QualityFlow. The store runs locally, uses in-memory state and a mock checkout, and handles no real accounts, payments or data.
 
-## Contents
+## What it covers
 
-- `demo-brief.md`: workflow, product rules, test scope, and limitations.
-- `intent.md` and `directive.md`: practice objective and stage expectations.
-- `index.html`, `styles.css`, `src/app.ts`, and `server.ts`: local browser application.
-- `pages/` and `tests/store.spec.ts`: TypeScript Page Objects and eight preconfigured browser UI cases.
-- `tests/testcases.md`: step-by-step descriptions of the existing cases, including the optional intentional failure.
-- `tsconfig.json`: TypeScript build configuration; generated JavaScript is written to `dist/`.
-- `defect.md` and `failure-evidence/`: historical evidence of a resolved test-locator issue from the source project; not a seeded app defect or a fresh run result.
-- [demo-shopping-website Workflow.md](<demo-shopping-website Workflow.md>): app flow, project components, and QA stages.
+Flow: sign in with the synthetic demo account, add the single product to the cart, enter fabricated checkout details, submit a mock payment and receive a synthetic order ID.
 
-## Synthetic demo login
+Rules under test:
 
-- Email: `demo@qualityflow.test`
-- Password: `DemoOnly123!`
+- One product (a demo mug) at $19.99 USD, with initial stock of 5.
+- Cart quantity must be a whole number from 1 up to the available stock.
+- A successful order reduces stock, clears the cart and shows an order ID.
+- A mock payment failure creates no order and leaves stock unchanged.
+- A repeated checkout submission must not create a second order.
+- Script-like text in login and checkout fields is rejected.
 
-The checkout uses fabricated details and the synthetic test card displayed in the UI.
+## Test suite
 
-## Use with QualityFlow QA Agent
+11 automated browser tests (real Chromium pages, not service-only), using TypeScript Page Objects.
 
-1. Select **Start a hands-on demo Mini Online Store GUI project** from `/qahelp`, or invoke `/qademoshopping`.
-2. Choose a new destination outside the QualityFlow QA Agent repository. The agent asks approval before copying or registering it.
-3. Review the copied app, rules, and existing tests. The eight behavior cases are already present; approve any test changes and execution separately.
-4. Choose **Headed** at the Execute stage to watch Playwright control the browser. The suite uses actual browser pages; it is not service-only.
+| Area | Cases | What is checked |
+| --- | --- | --- |
+| Login | TC-001, TC-002, TC-009, TC-010 | Valid login and checkout, wrong credentials, unknown user, invalid email format |
+| Cart quantity | TC-003 to TC-006 | 0, -1, 1.5 and 6 (over stock of 5) are rejected |
+| Checkout | TC-007, TC-008 | Mock payment failure, duplicate submission |
+| Security input | TC-011 | Script-like text in login and checkout fields is rejected |
 
-The bundled source remains unchanged. Do not use real credentials, customer details, or payment information.
+Test data for TC-011 is in `data/security-scenarios.csv`. Case descriptions are in [`tests/testcases.md`](tests/testcases.md).
+
+An extra opt-in test, `@failure-demo`, deliberately fails to practise reading failure reports. It is excluded from normal runs and is not an application defect (see [`defect.md`](defect.md), DEMO-001).
+
+## Latest result
+
+All 11 tests passed in a headed Chromium run on 2026-12-17 (see [`release-checklist.md`](release-checklist.md)). Defects recorded in [`defect.md`](defect.md):
+
+- DEF-001: an ambiguous cart-summary locator in the Page Object (test automation defect), fixed.
+- DEF-002: checkout accepted a script-like name (application validation defect), found by TC-011 and fixed in `src/app.ts`.
+
+## Tech stack
+
+Node.js 20 or later (CI uses 22), TypeScript, Playwright Test, a small local static server, GitHub Actions.
 
 ## Run locally
-
-Requires Node.js 20 or later. From the project directory:
 
 ```powershell
 npm ci
 npx playwright install chromium
 npm run build
-npx playwright test --headed
+npx playwright test
 ```
 
-`npm start` builds the TypeScript and serves the app at `http://127.0.0.1:4173`; the Playwright configuration starts it automatically for tests. The direct Playwright command runs Chromium tests in headed mode; `npm test` runs them headlessly by default. The HTML report is written under `playwright-report/`. The `dist/` directory is generated and need not be copied with the template.
+Add `--headed` to watch the browser. Playwright starts the app automatically at `http://127.0.0.1:4173`; `npm start` serves it for manual use. The HTML report is written to `playwright-report/`.
 
-## Optional intentional failure demonstration
-
-The normal suite excludes `tests/failure-demo.spec.ts`. This separate browser test deliberately asserts incorrect cart text to demonstrate a failure report. It is not an application defect; see `DEMO-001` in `defect.md`.
-
-To run it locally in PowerShell, use:
+To run the intentional failure demo (it is expected to fail):
 
 ```powershell
 $env:QUALITYFLOW_FAILURE_DEMO = '1'
 try { npx playwright test --grep '@failure-demo' } finally { Remove-Item Env:\QUALITYFLOW_FAILURE_DEMO }
 ```
 
-The command is expected to fail. For CI, after the workflow is pushed to the default branch, open **Actions > Shopping demo CI > Run workflow**, select `failure_demo`, and run it. That manual run intentionally fails and uploads available results; normal pushes and pull requests continue to run only the eight normal tests. GitHub Actions access and artifact settings apply.
+## CI
+
+`.github/workflows/ci.yml` ("Shopping demo CI") runs the 11 normal tests on every push and pull request and uploads the report and results as an artifact (kept for 7 days). A manual run with the `failure_demo` option runs the intentional failure instead.
+
+## Project layout
+
+```
+index.html, styles.css, src/app.ts   store UI and behaviour
+server.ts                            local static server
+pages/                               Page Objects
+tests/                               Playwright specs and test case descriptions
+data/                                synthetic test data
+.github/workflows/ci.yml             CI workflow
+defect.md, release-checklist.md      defect record and validation summary
+demo-brief.md                        product rules and scope
+```
+
+## Limitations
+
+- Local app only; state is in memory and resets on reload.
+- Login and payment are simulated in the browser: no backend, payment provider or order storage.
+- Not covered: the maximum valid quantity and its stock effect, required checkout-field validation, and stock and order counts after a payment failure or duplicate submission.
+- Not a production-readiness assessment.
